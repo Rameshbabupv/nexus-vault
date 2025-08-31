@@ -1,0 +1,30 @@
+{
+  "template_folder": "08-Templates",
+  "templates": [
+    {
+      "name": "Daily Note",
+      "file": "08-Templates/Daily Note Template.md",
+      "folder": "05-Daily Notes"
+    },
+    {
+      "name": "Module Documentation",
+      "file": "08-Templates/Module Documentation Template.md",
+      "folder": "02-Modules"
+    },
+    {
+      "name": "Meeting Notes",
+      "file": "08-Templates/Meeting Notes Template.md",
+      "folder": "06-Meetings"
+    },
+    {
+      "name": "Bug Report",
+      "file": "08-Templates/Bug Report Template.md",
+      "folder": "04-Tasks"
+    },
+    {
+      "name": "Feature Request",
+      "file": "08-Templates/Feature Request Template.md",
+      "folder": "04-Tasks"
+    }
+  ]
+}
