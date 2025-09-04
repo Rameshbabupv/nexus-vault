@@ -1,0 +1,355 @@
+{
+  "info": {
+    "name": "NEXUS Backend GraphQL API",
+    "description": "Complete GraphQL API collection for NEXUS HRMS Backend - Organized by Domain with CRUD operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "departmentId",
+      "value": "REPLACE_WITH_DEPARTMENT_UUID",
+      "type": "string"
+    },
+    {
+      "key": "employeeId", 
+      "value": "REPLACE_WITH_EMPLOYEE_UUID",
+      "type": "string"
+    },
+    {
+      "key": "positionId",
+      "value": "REPLACE_WITH_POSITION_UUID", 
+      "type": "string"
+    },
+    {
+      "key": "leaveTypeId",
+      "value": "REPLACE_WITH_LEAVE_TYPE_UUID",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏢 DEPARTMENT DOMAIN",
+      "item": [
+        {
+          "name": "📋 READ - Get All Departments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetAllDepartments { departments { id name description isActive employeeCount createdAt updatedAt } }\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "📋 READ - Get Department by ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetDepartmentById($id: UUID!) { department(id: $id) { id name description isActive employeeCount employees { id firstName lastName } createdAt updatedAt } }\",\n  \"variables\": {\n    \"id\": \"{{departmentId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "✏️ CREATE - Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateDepartment($input: CreateDepartmentInput!) { createDepartment(input: $input) { id name description isActive createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"name\": \"Quality Assurance\",\n      \"description\": \"Software Quality Assurance Team\",\n      \"managerId\": null\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "🔄 UPDATE - Update Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateDepartment($id: UUID!, $input: UpdateDepartmentInput!) { updateDepartment(id: $id, input: $input) { id name description isActive updatedAt } }\",\n  \"variables\": {\n    \"id\": \"{{departmentId}}\",\n    \"input\": {\n      \"name\": \"Software Engineering\",\n      \"description\": \"Updated Software Engineering Department\",\n      \"managerId\": null\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "❌ DELETE - Deactivate Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation DeactivateDepartment($id: UUID!) { deactivateDepartment(id: $id) }\",\n  \"variables\": {\n    \"id\": \"{{departmentId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 EMPLOYEE DOMAIN",
+      "item": [
+        {
+          "name": "📋 READ - Get All Employees",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetAllEmployees($filter: EmployeeFilter, $pagination: Pagination) { employees(filter: $filter, pagination: $pagination) { content { id employeeCode firstName lastName email phone status department { id name } position { id title } createdAt } totalElements totalPages number size first last } }\",\n  \"variables\": {\n    \"filter\": null,\n    \"pagination\": {\n      \"page\": 0,\n      \"size\": 10,\n      \"sort\": \"createdAt\",\n      \"direction\": \"DESC\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "📋 READ - Get Employee by ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetEmployeeById($id: UUID!) { employee(id: $id) { id employeeCode firstName lastName middleName fullName email phone dateOfBirth hireDate terminationDate department { id name } position { id title } manager { id fullName } employmentType status salary createdAt updatedAt } }\",\n  \"variables\": {\n    \"id\": \"{{employeeId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "✏️ CREATE - Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateEmployee($input: CreateEmployeeInput!) { createEmployee(input: $input) { id employeeCode firstName lastName email status hireDate createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"employeeCode\": \"EMP001\",\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"email\": \"john.doe@nexus.com\",\n      \"hireDate\": \"2024-01-15\",\n      \"departmentId\": \"{{departmentId}}\",\n      \"positionId\": \"{{positionId}}\",\n      \"salary\": 75000.00\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "💼 POSITION DOMAIN",
+      "item": [
+        {
+          "name": "📋 READ - Get All Positions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetAllPositions { positions { id title description level isActive department { id name } employeeCount createdAt updatedAt } }\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "✏️ CREATE - Create Position",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreatePosition($input: CreatePositionInput!) { createPosition(input: $input) { id title description level isActive department { name } createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"title\": \"Senior Software Engineer\",\n      \"description\": \"Senior level software development position\",\n      \"departmentId\": \"{{departmentId}}\",\n      \"level\": \"SENIOR\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏖️ LEAVE TYPE DOMAIN", 
+      "item": [
+        {
+          "name": "📋 READ - Get All Leave Types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetAllLeaveTypes { leaveTypes { id name code description maxDaysPerYear carryForwardAllowed maxCarryForwardDays requiresMedicalCertificate isPaid isActive createdAt } }\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "✏️ CREATE - Create Annual Leave Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateAnnualLeave($input: CreateLeaveTypeInput!) { createLeaveType(input: $input) { id name code description maxDaysPerYear carryForwardAllowed isPaid createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"name\": \"Annual Leave\",\n      \"code\": \"AL\",\n      \"description\": \"Yearly vacation days for employees\",\n      \"maxDaysPerYear\": 21,\n      \"carryForwardAllowed\": true,\n      \"maxCarryForwardDays\": 5,\n      \"requiresMedicalCertificate\": false,\n      \"isPaid\": true\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🧪 SYSTEM TESTING",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query HealthCheck { health }\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Comprehensive Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ComprehensiveTest { health departments { id name employeeCount } employees { totalElements content { id firstName lastName department { name } } } positions { id title level } leaveTypes { id name code isPaid } }\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": ["{{baseUrl}}"],
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

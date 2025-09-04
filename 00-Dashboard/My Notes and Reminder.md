@@ -16,6 +16,13 @@ Please read this document at: `/Users/rameshbabu/data/projects/systech/nexus/nex
 - if need use `Serena` MCP to get the context - run `Read the initial instructions`
 - ALWAYS ALWAYS: this project is **Test Driven Development TDD**. make sure tests are created and it fails, then develop the feature and make sure it runs all the test and all should pass 
 
+## Frontend Directions 
+- I am maintaing docuements under `/Users/rameshbabu/data/projects/systech/nexus/nexus-vault`
+you are allowed only to access there anytihng related to frontend devleopments .
+- all your project codes are in `/Users/rameshbabu/data/projects/systech/nexus/nexus-frontend` 
+- Documents and and code has its own github repo., DO NOT , DO NOT mix the repo. 
+- please check these in your memory , if it is not there, please update your memory 
+- 
 
 ## **Architectural  decision Confirmations**
 - Currently we are developing simple only one DB architecture
@@ -29,6 +36,10 @@ Please read this document at: `/Users/rameshbabu/data/projects/systech/nexus/nex
 ## Claude-code Response for above Notes 
 - ( please add your agreement with your understanding - please discuss if there is any disagreements )
 
+ please give me shor and precise direct to me , so that when I start new session, I can guide claude session for front end. you include    │
+│   onlyneccessary thiggs related to frontend archtech , so that I can guide and work with front end sessions                                 │
+
+FRONTEND-SESSION-STARTUP-GUIDE
 
 
 # DB info : 
